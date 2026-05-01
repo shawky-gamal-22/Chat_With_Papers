@@ -13,3 +13,6 @@ wheels/
 # Jupyter Notebook checkpoints
 .ipynb_checkpoints
 test/*
+
+# env file
+.env
