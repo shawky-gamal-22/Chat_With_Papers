@@ -13,8 +13,8 @@ converter = DocumentConverter(
     format_options={InputFormat.PDF: PdfFormatOption(pipeline_options=pipeline_options)}
 )
 
-source = "D:\\ITI\\projects\\RAG\\data\\Llama3.pdf"
-output_file = "D:\\ITI\\projects\\RAG\\data\\Llama3_full.md"
+source = os.getenv("SOURCE_LLAMMA3_PATH")
+output_file = os.getenv("DEST_LLAMMA3_PATH")
 
 
 total_pages = 92
