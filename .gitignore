@@ -9,6 +9,11 @@ wheels/
 # Virtual environments
 .venv
 
+huggingface_cache/
+
+data/*.pdf
+data/*.md
+*.log
 
 # Jupyter Notebook checkpoints
 .ipynb_checkpoints
@@ -16,3 +21,7 @@ test/*
 
 # env file
 .env
+
+chroma_db/
+
+data/*
