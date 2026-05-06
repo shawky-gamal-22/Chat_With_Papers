@@ -1,9 +1,11 @@
 from docling.document_converter import DocumentConverter, PdfFormatOption
 from docling.datamodel.base_models import InputFormat
 from docling.datamodel.pipeline_options import PdfPipelineOptions
+from helpers.config import get_settings
 import os
 
-os.environ["HF_HOME"] = "D:/huggingface_cache"
+settings = get_settings()
+os.environ["HF_HOME"] = settings.HF_HOME
 
 pipeline_options = PdfPipelineOptions()
 pipeline_options.do_ocr = False
@@ -13,8 +15,8 @@ converter = DocumentConverter(
     format_options={InputFormat.PDF: PdfFormatOption(pipeline_options=pipeline_options)}
 )
 
-source = os.getenv("SOURCE_LLAMMA3_PATH")
-output_file = os.getenv("DEST_LLAMMA3_PATH")
+source = settings.SOURCE_LLAMMA3_PATH
+output_file = settings.DEST_LLAMMA3_PATH
 
 
 total_pages = 92
