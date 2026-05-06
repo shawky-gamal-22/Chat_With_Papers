@@ -25,3 +25,6 @@ test/*
 chroma_db/
 
 data/*
+
+
+assets/chromadb/*
