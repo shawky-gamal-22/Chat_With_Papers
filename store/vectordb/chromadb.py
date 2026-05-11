@@ -1,5 +1,5 @@
 import chromadb
-from .embedding_func import sentence_transformer_ef
+from .embedding_func import get_sentence_transformer_ef
 from helpers.config import get_settings
 
 
@@ -28,7 +28,7 @@ class ChromaDB:
             The collection object.
         """
         self.collection = self.chroma_client.get_or_create_collection(
-            name=collection_name, embedding_function=sentence_transformer_ef
+            name=collection_name, embedding_function=get_sentence_transformer_ef()
         )
 
         if not self.collection:
