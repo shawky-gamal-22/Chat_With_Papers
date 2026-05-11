@@ -15,6 +15,14 @@ class Settings(BaseSettings):
     # HuggingFace configs
     HF_HOME: str
 
+    # groq configs
+    GROQ_API_KEY: str
+
+    LANGCHAIN_TRACING_V2: bool
+    LANGCHAIN_ENDPOINT: str
+    LANGCHAIN_API_KEY: str
+    LANGCHAIN_PROJECT: str
+
     class Config:
         env_file = ".env"
 
