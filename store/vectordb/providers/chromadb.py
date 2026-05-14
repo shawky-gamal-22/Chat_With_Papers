@@ -1,5 +1,5 @@
 import chromadb
-from .embedding_func import get_sentence_transformer_ef
+from ..embedding_func import get_sentence_transformer_ef
 from helpers.config import get_settings
 
 
