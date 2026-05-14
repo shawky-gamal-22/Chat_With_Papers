@@ -14,6 +14,8 @@ class Settings(BaseSettings):
 
     # HuggingFace configs
     HF_HOME: str
+    CACHE_FOLDER_FOR_EMBEDDER: str
+    EMBEDDING_DIMENSIONS: int
 
     # groq configs
     GROQ_API_KEY: str
