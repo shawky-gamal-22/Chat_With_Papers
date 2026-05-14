@@ -35,7 +35,7 @@ if __name__ == "__main__":
         final_state = agentt.agent.invoke(
             {
                 "messages": [],
-                "question": "What is the vocabulary size of the tiktoken-based tokenizer used in Llama 3?",
+                "question": "What are the main architectural differences between Llama 2 and Llama 3?",
             },
             config={"configurable": {"thread_id": 42}},
         )
