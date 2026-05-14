@@ -1,8 +1,9 @@
 from store.llm.factory import LLMFactory
-from store import ChromaDB
+from store import ChromaDB, sentence_transformer_encoder
 from .state import RagState
 from helpers.config import get_settings
 import json
+import pickle
 
 
 class Node:
@@ -10,7 +11,13 @@ class Node:
 
         self.llm_factory = LLMFactory()
         self.settings = get_settings()
-        self.vector_db = ChromaDB()
+        self.encoder = sentence_transformer_encoder(self.settings)
+        with open("./faiss-en-docs/index.pickle", "rb") as handle:
+            self.vector_db = pickle.load(handle)
+
+        with open("./faiss-en-docs/data.pickle", "rb") as handle:
+            self.data = pickle.load(handle)
+
         self.llm_client = self.llm_factory.create_llm("groq")
 
     def refine_user_question(self, state: RagState) -> str:
@@ -42,14 +49,27 @@ class Node:
         q1 = state["q1"]
         q2 = state["q2"]
 
-        docs1 = self.vector_db.similarity_search(
-            collection_name="my_collection", query=q1, n_results=2
-        )
-        docs2 = self.vector_db.similarity_search(
-            collection_name="my_collection", query=q2, n_results=2
-        )
-        state["docs1"] = docs1["documents"][0]
-        state["docs2"] = docs2["documents"][0]
+        e1 = self.encoder.encod([q1])
+        e2 = self.encoder.encod([q2])
+
+        results1 = self.vector_db.search(query_embedded=e1, k=3)
+        results2 = self.vector_db.search(query_embedded=e2, k=3)
+
+        ids1 = results1[1][0]
+        ids2 = results2[1][0]
+
+        docs1 = []
+        docs2 = []
+        for id in ids1:
+            docs1.append(self.data[id].page_content)
+
+        for id in ids2:
+            docs2.append(self.data[id].page_content)
+
+        state["docs1"] = docs1
+        state["docs2"] = docs2
+        print(self.vector_db)
+
         return state
 
     def filter_with_rrf(self, state: RagState) -> RagState:
@@ -98,7 +118,8 @@ if __name__ == "__main__":
     state = RagState(messages=[], question="What are the key features of Llama3?")
     refined_question = node.refine_user_question(state)
     retrieved_documents = node.retrieve_documents(state)
-    print(retrieved_documents["docs1"])
-    print(retrieved_documents["docs2"])
-    filtered_docs = node.filter_with_rrf(state)
-    print(filtered_docs["final_docs"])
+    print(retrieved_documents)
+    # print(retrieved_documents["docs1"])
+    # print(retrieved_documents["docs2"])
+    # filtered_docs = node.filter_with_rrf(state)
+    # print(filtered_docs["final_docs"])
