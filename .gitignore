@@ -26,5 +26,8 @@ chroma_db/
 
 data/*
 
+faiss-en-docs/*
+
+SentenceTransformerCache/*
 
 assets/chromadb/*
